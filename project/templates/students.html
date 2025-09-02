@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ year }} Students</title>
+    <link rel="stylesheet" href="students.css" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(
+          90deg,
+          rgb(175, 64, 175),
+          rgb(250, 139, 158)
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px;
+      }
+      h2 {
+        margin-bottom: 20px;
+        color:#fff;
+      }
+      table {
+        margin-top:20vh;
+        border-collapse: collapse;
+        width: 80%;
+        background: white;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+      table,
+      th,
+      td {
+        border: 1px solid #ccc;
+      }
+      th,
+      td {
+        padding: 12px;
+        text-align: center;
+      }
+      th {
+        background: linear-gradient(130deg, black, rgb(66, 62, 62));
+        color: white;
+      }
+      tr:nth-child(even) {
+        background: #f9f9f9;
+      }
+
+      .btn {
+        position: relative;
+        padding: 10px 18px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+        margin: 5px;
+      }
+      .btn-add {
+        position: absolute;
+        top:18vh;
+        left:25vw;
+        height:7vh;
+        width:13vw;
+        font-size: 16px;
+        font-weight: 600;
+        background: #28a745;
+        color: white;
+      }
+      .btn-add:hover {
+        background: #218838;
+      }
+      .btn-delete {
+        position: absolute;
+        top:18vh;
+        right:25vw;
+        height:7vh;
+        width:13vw;
+        font-size: 16px;
+        font-weight: 600;
+        background: #dc3545;
+        color: white;
+      }
+      .btn-delete:hover {
+        background: #c82333;
+      }
+
+      .formContainer{
+        width:65%;
+        margin-top: 10vh;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+       form{
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+        width: 300px;
+        display: none; /* Hidden until button clicked */
+      }
+      input,
+      select {
+        width: 90%;
+        padding: 8px;
+        margin: 8px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+      }
+      a {
+        margin-top: 20px;
+        text-decoration: none;
+        padding: 10px 15px;
+        background: #007bff;
+        color: white;
+        border-radius: 5px;
+      }
+      a:hover {
+        background: #0056b3;
+      }
+
+      .backtohome{
+        background: linear-gradient(130deg, black, rgb(66, 62, 62));
+      }
+
+      
+    </style>
+
+    <script>
+      function toggleForm(id) {
+        var form = document.getElementById(id);
+        if (form.style.display === "none") {
+          form.style.display = "block";
+        } else {
+          form.style.display = "none";
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h2>{{ year }} - Student Details</h2>
+
+    <!-- Buttons -->
+    <button class="btn btn-add" onclick="toggleForm('addForm')">
+      + Add Student
+    </button>
+    <button class="btn btn-delete" onclick="toggleForm('deleteForm')">
+      - Delete Student
+    </button>
+
+    <div class="formContainer">
+
+    <!-- Add Student Form -->
+    <form id="addForm" method="POST" action="/add/{{ year_key }}">
+      <input type="text" name="name" placeholder="Enter Name" required />
+      <input type="text" name="roll" placeholder="Enter Roll No" required />
+      <select name="dept" required>
+        <option value="">-- Select Department --</option>
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+        <option value="ECE">ECE</option>
+        <option value="EEE">EEE</option>
+        <option value="MECH">MECH</option>
+      </select>
+      <button type="submit" class="btn btn-add">Save Student</button>
+    </form>
+
+    <!-- Delete Student Form -->
+    <form id="deleteForm" method="POST" action="/delete/{{ year_key }}">
+      <input
+        type="text"
+        name="roll"
+        placeholder="Enter Roll No to Delete"
+        required
+      />
+      <button type="submit" class="btn btn-delete">Delete Student</button>
+    </form>
+
+    </div>
+
+    <!-- Student Table -->
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Roll No</th>
+        <th>Department</th>
+      </tr>
+      {% for student in student_list %}
+      <tr>
+        <td>{{student.name}}</td>
+        <td>{{ student.roll }}</td>
+        <td>{{ student.dept }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <a href="/" class="backtohome">⬅ Back to Home</a>
+  </body>
+</html>
